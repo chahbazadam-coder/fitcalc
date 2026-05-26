@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMR Calculator — Free Basal Metabolic Rate Calculator | FitCalc</title>
+<meta name="description" content="Free BMR calculator using the Mifflin-St Jeor equation. Find your Basal Metabolic Rate — the calories your body burns at complete rest. Metric and imperial.">
+<meta name="keywords" content="bmr calculator, basal metabolic rate calculator, mifflin st jeor calculator, resting metabolism calculator, calories at rest">
+<meta property="og:title" content="Free BMR Calculator — FitCalc">
+<meta property="og:description" content="Calculate your Basal Metabolic Rate — the calories your body burns at complete rest.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#0d9488"/><path d="M6 16.5c2.2 0 2.2-5 4.4-5s2.2 7 4.4 7 2.2-9 4.8-9" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FitCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html">BMI</a>
+    <a href="calorie-calculator.html">Calories</a>
+    <a href="bmr-calculator.html" class="active">BMR</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>BMR Calculator</h1>
+  <p>Find your Basal Metabolic Rate — the calories your body burns at complete rest.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="age">Age</label>
+        <span class="unit">yrs</span>
+        <input type="number" id="age" value="30" min="1" step="1">
+      </div>
+      <div class="field">
+        <label for="weight">Weight</label>
+        <span class="unit" id="weightUnit">kg</span>
+        <input type="number" id="weight" value="70" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="height">Height</label>
+        <span class="unit" id="heightUnit">cm</span>
+        <input type="number" id="height" value="170" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="units">Units</label>
+        <select id="units" onchange="syncUnits()">
+          <option value="metric">Metric (kg, cm)</option>
+          <option value="imperial">Imperial (lb, in)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate BMR</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Basal Metabolic Rate</div>
+      <div class="amount" id="bmr">0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="perweek">0</div><div class="k">Calories at Rest / Week</div></div>
+      <div class="stat"><div class="v" id="perhour">0</div><div class="k">Calories at Rest / Hour</div></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h2>How the BMR calculator works</h2>
+    <p>Your Basal Metabolic Rate is the number of calories your body needs to keep its basic functions running — breathing, circulation, and cell repair — while at complete rest. FitCalc uses the Mifflin-St Jeor equation, widely regarded as the most accurate BMR formula for the general population.</p>
+    <h2>BMR vs. daily calories</h2>
+    <p>BMR is only part of the picture. Your total daily calorie need is higher because you also move, work, and exercise. To estimate the full amount, multiply your BMR by an activity factor — or use our <a href="calorie-calculator.html">Daily Calorie (TDEE) Calculator</a>, which does it for you.</p>
+    <h2>Why BMR matters</h2>
+    <p>Knowing your BMR helps you set realistic calorie goals. It is the floor of your daily energy use, so eating well below it for long periods is rarely a good idea. Use it as a baseline for planning balanced nutrition.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>FitCalc</h4>
+      <a href="index.html">Free health &amp; fitness calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">BMI Calculator</a>
+      <a href="calorie-calculator.html">Calorie (TDEE) Calculator</a>
+      <a href="bmr-calculator.html">BMR Calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are estimates for general informational purposes only and are not medical advice. Consult a qualified healthcare professional before making health decisions.<br>
+    &copy; <span id="yr"></span> FitCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function syncUnits(){
+  const metric = document.getElementById('units').value === 'metric';
+  document.getElementById('weightUnit').textContent = metric ? 'kg' : 'lb';
+  document.getElementById('heightUnit').textContent = metric ? 'cm' : 'in';
+  document.getElementById('weight').value = metric ? 70 : 154;
+  document.getElementById('height').value = metric ? 170 : 67;
+  calculate();
+}
+
+function calculate(){
+  const metric = document.getElementById('units').value === 'metric';
+  const sex = document.getElementById('sex').value;
+  const age = parseFloat(document.getElementById('age').value);
+  let w = parseFloat(document.getElementById('weight').value);
+  let h = parseFloat(document.getElementById('height').value);
+  if(!(w > 0) || !(h > 0) || !(age > 0)){ alert('Please enter positive weight, height, and age.'); return; }
+
+  // Convert imperial to metric for the formula
+  const kg = metric ? w : w / 2.20462;
+  const cm = metric ? h : h * 2.54;
+
+  let bmr = 10 * kg + 6.25 * cm - 5 * age;
+  bmr += (sex === 'male') ? 5 : -161;
+
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  document.getElementById('bmr').textContent = fmt(bmr);
+  document.getElementById('perweek').textContent = fmt(bmr * 7);
+  document.getElementById('perhour').textContent = fmt(bmr / 24);
+
+  document.getElementById('results').classList.add('show');
+}
+calculate();
+</script>
+</body>
+</html>

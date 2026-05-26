@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Calorie Calculator — Free TDEE & Maintenance Calories | FitCalc</title>
+<meta name="description" content="Free daily calorie (TDEE) calculator using the Mifflin-St Jeor equation. Find your maintenance calories plus targets for weight loss and weight gain.">
+<meta name="keywords" content="calorie calculator, tdee calculator, maintenance calories, daily calorie needs, mifflin st jeor calculator, weight loss calories">
+<meta property="og:title" content="Free Daily Calorie (TDEE) Calculator — FitCalc">
+<meta property="og:description" content="Calculate your maintenance calories and weight loss or gain targets in seconds.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#0d9488"/><path d="M6 16.5c2.2 0 2.2-5 4.4-5s2.2 7 4.4 7 2.2-9 4.8-9" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FitCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html">BMI</a>
+    <a href="calorie-calculator.html" class="active">Calories</a>
+    <a href="bmr-calculator.html">BMR</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>Daily Calorie (TDEE) Calculator</h1>
+  <p>Estimate the calories you burn each day and your targets for losing or gaining weight.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="age">Age</label>
+        <span class="unit">yrs</span>
+        <input type="number" id="age" value="30" min="1" step="1">
+      </div>
+      <div class="field">
+        <label for="units">Units</label>
+        <select id="units" onchange="syncUnits()">
+          <option value="metric">Metric (kg, cm)</option>
+          <option value="imperial">Imperial (lb, in)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="activity">Activity Level</label>
+        <select id="activity">
+          <option value="1.2">Sedentary (little or no exercise)</option>
+          <option value="1.375">Light (1–3 days/week)</option>
+          <option value="1.55" selected>Moderate (3–5 days/week)</option>
+          <option value="1.725">Active (6–7 days/week)</option>
+          <option value="1.9">Very active (hard daily exercise)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="weight">Weight</label>
+        <span class="unit" id="weightUnit">kg</span>
+        <input type="number" id="weight" value="70" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="height">Height</label>
+        <span class="unit" id="heightUnit">cm</span>
+        <input type="number" id="height" value="170" min="0" step="0.1">
+      </div>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate Calories</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Maintenance Calories / Day</div>
+      <div class="amount" id="tdee">0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="loss">0</div><div class="k">Mild Weight Loss (−500)</div></div>
+      <div class="stat"><div class="v" id="gain">0</div><div class="k">Weight Gain (+500)</div></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h2>How the calorie calculator works</h2>
+    <p>This tool first estimates your Basal Metabolic Rate (BMR) with the Mifflin-St Jeor equation, the formula most dietitians consider the most accurate for healthy adults. It then multiplies your BMR by an activity factor to find your Total Daily Energy Expenditure (TDEE) — the calories you burn in a typical day.</p>
+    <h2>Maintenance, loss, and gain</h2>
+    <p>Your maintenance number is the calories needed to keep your current weight. Eating about 500 calories below that each day supports roughly half a kilogram (about one pound) of weight loss per week, while eating 500 above supports gradual weight gain. Adjust gradually and listen to your body.</p>
+    <h2>Choosing an activity level</h2>
+    <p>Be honest about how active you really are. Most people who work desk jobs and exercise a few times a week fall into the light or moderate range. Overestimating activity is the most common reason calorie targets come out too high.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>FitCalc</h4>
+      <a href="index.html">Free health &amp; fitness calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">BMI Calculator</a>
+      <a href="calorie-calculator.html">Calorie (TDEE) Calculator</a>
+      <a href="bmr-calculator.html">BMR Calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are estimates for general informational purposes only and are not medical advice. Consult a qualified healthcare professional before making health decisions.<br>
+    &copy; <span id="yr"></span> FitCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function syncUnits(){
+  const metric = document.getElementById('units').value === 'metric';
+  document.getElementById('weightUnit').textContent = metric ? 'kg' : 'lb';
+  document.getElementById('heightUnit').textContent = metric ? 'cm' : 'in';
+  document.getElementById('weight').value = metric ? 70 : 154;
+  document.getElementById('height').value = metric ? 170 : 67;
+  calculate();
+}
+
+function calculate(){
+  const metric = document.getElementById('units').value === 'metric';
+  const sex = document.getElementById('sex').value;
+  const age = parseFloat(document.getElementById('age').value);
+  const activity = parseFloat(document.getElementById('activity').value);
+  let w = parseFloat(document.getElementById('weight').value);
+  let h = parseFloat(document.getElementById('height').value);
+  if(!(w > 0) || !(h > 0) || !(age > 0)){ alert('Please enter positive weight, height, and age.'); return; }
+
+  // Convert imperial to metric for the formula
+  const kg = metric ? w : w / 2.20462;
+  const cm = metric ? h : h * 2.54;
+
+  let bmr = 10 * kg + 6.25 * cm - 5 * age;
+  bmr += (sex === 'male') ? 5 : -161;
+
+  const tdee = bmr * activity;
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+
+  document.getElementById('tdee').textContent = fmt(tdee);
+  document.getElementById('loss').textContent = fmt(tdee - 500);
+  document.getElementById('gain').textContent = fmt(tdee + 500);
+
+  document.getElementById('results').classList.add('show');
+}
+calculate();
+</script>
+</body>
+</html>

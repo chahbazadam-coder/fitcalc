@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator — Free Body Mass Index Calculator | FitCalc</title>
+<meta name="description" content="Free BMI calculator. Instantly find your Body Mass Index, weight category, and healthy weight range for your height. Supports metric and imperial units.">
+<meta name="keywords" content="bmi calculator, body mass index calculator, healthy weight calculator, bmi chart, weight category calculator">
+<meta property="og:title" content="Free BMI Calculator — FitCalc">
+<meta property="og:description" content="Calculate your Body Mass Index, weight category, and healthy weight range in seconds.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#0d9488"/><path d="M6 16.5c2.2 0 2.2-5 4.4-5s2.2 7 4.4 7 2.2-9 4.8-9" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FitCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">BMI</a>
+    <a href="calorie-calculator.html">Calories</a>
+    <a href="bmr-calculator.html">BMR</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>BMI Calculator</h1>
+  <p>Find your Body Mass Index, weight category, and the healthy weight range for your height.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="units">Units</label>
+        <select id="units" onchange="syncUnits()">
+          <option value="metric">Metric (kg, cm)</option>
+          <option value="imperial">Imperial (lb, in)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="weight" id="weightLabel">Weight</label>
+        <span class="unit" id="weightUnit">kg</span>
+        <input type="number" id="weight" value="70" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="height" id="heightLabel">Height</label>
+        <span class="unit" id="heightUnit">cm</span>
+        <input type="number" id="height" value="170" min="0" step="0.1">
+      </div>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate BMI</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Your Body Mass Index</div>
+      <div class="amount" id="bmi">0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="category">—</div><div class="k">Weight Category</div></div>
+      <div class="stat"><div class="v" id="range">—</div><div class="k">Healthy Weight Range</div></div>
+    </div>
+    <div class="toggle">
+      <button onclick="toggleChart()" id="toggleBtn">Show BMI Categories ▾</button>
+    </div>
+    <table id="chart">
+      <thead><tr><th>Category</th><th>BMI Range</th></tr></thead>
+      <tbody>
+        <tr><td>Underweight</td><td>Below 18.5</td></tr>
+        <tr><td>Normal weight</td><td>18.5 – 24.9</td></tr>
+        <tr><td>Overweight</td><td>25 – 29.9</td></tr>
+        <tr><td>Obese</td><td>30 and above</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info">
+    <h2>How the BMI calculator works</h2>
+    <p>Body Mass Index (BMI) is a simple ratio of your weight to your height. In metric units it is your weight in kilograms divided by the square of your height in metres. In imperial units it is 703 times your weight in pounds divided by the square of your height in inches. FitCalc does the math instantly and tells you which category you fall into.</p>
+    <h2>What your BMI category means</h2>
+    <p>A BMI below 18.5 is considered underweight, 18.5 to 24.9 is a normal or healthy weight, 25 to 29.9 is overweight, and 30 or above is in the obese range. We also show the weight range that would place you in the healthy zone for your current height.</p>
+    <h2>Limitations of BMI</h2>
+    <p>BMI is a useful screening tool but it does not measure body fat directly and cannot tell muscle from fat. Very muscular people may read as overweight, and BMI is not designed for children, pregnant people, or athletes. Use it as a starting point, not a diagnosis.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>FitCalc</h4>
+      <a href="index.html">Free health &amp; fitness calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">BMI Calculator</a>
+      <a href="calorie-calculator.html">Calorie (TDEE) Calculator</a>
+      <a href="bmr-calculator.html">BMR Calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are estimates for general informational purposes only and are not medical advice. Consult a qualified healthcare professional before making health decisions.<br>
+    &copy; <span id="yr"></span> FitCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function syncUnits(){
+  const metric = document.getElementById('units').value === 'metric';
+  document.getElementById('weightLabel').textContent = metric ? 'Weight' : 'Weight';
+  document.getElementById('weightUnit').textContent = metric ? 'kg' : 'lb';
+  document.getElementById('heightUnit').textContent = metric ? 'cm' : 'in';
+  // sensible defaults per system
+  document.getElementById('weight').value = metric ? 70 : 154;
+  document.getElementById('height').value = metric ? 170 : 67;
+  calculate();
+}
+
+function calculate(){
+  const metric = document.getElementById('units').value === 'metric';
+  const w = parseFloat(document.getElementById('weight').value);
+  const h = parseFloat(document.getElementById('height').value);
+  if(!(w > 0) || !(h > 0)){ alert('Please enter a positive weight and height.'); return; }
+
+  let bmi;
+  if(metric){
+    const m = h / 100;
+    bmi = w / (m * m);
+  } else {
+    bmi = 703 * w / (h * h);
+  }
+
+  document.getElementById('bmi').textContent = bmi.toFixed(1);
+
+  let category;
+  if(bmi < 18.5) category = 'Underweight';
+  else if(bmi < 25) category = 'Normal';
+  else if(bmi < 30) category = 'Overweight';
+  else category = 'Obese';
+  document.getElementById('category').textContent = category;
+
+  // Healthy weight range (BMI 18.5–24.9) for the given height
+  let low, high, unit;
+  if(metric){
+    const m = h / 100;
+    low = 18.5 * m * m;
+    high = 24.9 * m * m;
+    unit = 'kg';
+  } else {
+    low = 18.5 * h * h / 703;
+    high = 24.9 * h * h / 703;
+    unit = 'lb';
+  }
+  document.getElementById('range').textContent =
+    Math.round(low) + '–' + Math.round(high) + ' ' + unit;
+
+  document.getElementById('results').classList.add('show');
+}
+
+function toggleChart(){
+  const t = document.getElementById('chart'), b = document.getElementById('toggleBtn');
+  t.classList.toggle('show');
+  b.textContent = t.classList.contains('show') ? 'Hide BMI Categories ▴' : 'Show BMI Categories ▾';
+}
+calculate();
+</script>
+</body>
+</html>
