@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ideal Weight Calculator — Free Devine Formula Tool | FitCalc</title>
+<meta name="description" content="Free ideal weight calculator using the Devine formula. Find your ideal body weight in pounds and kilograms based on your height and sex.">
+<meta name="keywords" content="ideal weight calculator, ideal body weight, devine formula calculator, healthy weight for height, ideal weight in kg and lb">
+<meta property="og:title" content="Free Ideal Weight Calculator — FitCalc">
+<meta property="og:description" content="Find your ideal body weight in pounds and kilograms using the Devine formula.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#0d9488"/><path d="M6 16.5c2.2 0 2.2-5 4.4-5s2.2 7 4.4 7 2.2-9 4.8-9" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FitCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html">BMI</a>
+    <a href="calorie-calculator.html">Calories</a>
+    <a href="bmr-calculator.html">BMR</a>
+    <a href="calculators.html">All Calculators</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>Ideal Weight Calculator</h1>
+  <p>Estimate your ideal body weight for your height and sex using the classic Devine formula.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex" onchange="calculate()">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="heightUnit">Height Unit</label>
+        <select id="heightUnit" onchange="syncUnits()">
+          <option value="cm">Centimetres (cm)</option>
+          <option value="in">Inches (in)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="height">Height</label>
+        <span class="unit" id="heightUnitTag">cm</span>
+        <input type="number" id="height" value="175" min="0" step="0.1">
+      </div>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate Ideal Weight</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Your Ideal Weight</div>
+      <div class="amount" id="lb">0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="kg">0</div><div class="k">Ideal Weight (kg)</div></div>
+      <div class="stat"><div class="v" id="inches">0</div><div class="k">Height Used (inches)</div></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h2>How the ideal weight calculator works</h2>
+    <p>This tool uses the Devine formula, originally developed to help calculate medication dosages and now a popular reference for ideal body weight. It starts from a base weight at five feet of height — 50 kg for men and 45.5 kg for women — and adds 2.3 kg for every inch above that. If you enter your height in centimetres, FitCalc converts it to inches first by dividing by 2.54.</p>
+    <h2>How to read your result</h2>
+    <p>Your headline figure is the estimated ideal weight in pounds, with the equivalent in kilograms shown alongside. Think of it as a single reference point rather than a strict target. Healthy weight is better described as a range, and many people sit comfortably above or below the Devine figure.</p>
+    <h2>Limitations of ideal weight formulas</h2>
+    <p>The Devine formula does not account for age, frame size, muscle mass, or body composition, and it tends to break down at very short or very tall heights. Use it as a quick guide and pair it with our <a href="index.html">BMI Calculator</a> and <a href="body-fat-calculator.html">Body Fat Calculator</a> for a fuller picture.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>FitCalc</h4>
+      <a href="index.html">Free health &amp; fitness calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">BMI Calculator</a>
+      <a href="calorie-calculator.html">Calorie (TDEE) Calculator</a>
+      <a href="bmr-calculator.html">BMR Calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are estimates for general informational purposes only and are not medical advice. Consult a qualified healthcare professional before making health decisions.<br>
+    &copy; <span id="yr"></span> FitCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function syncUnits(){
+  const cm = document.getElementById('heightUnit').value === 'cm';
+  document.getElementById('heightUnitTag').textContent = cm ? 'cm' : 'in';
+  document.getElementById('height').value = cm ? 175 : 69;
+  calculate();
+}
+
+function calculate(){
+  const cm = document.getElementById('heightUnit').value === 'cm';
+  const sex = document.getElementById('sex').value;
+  const h = parseFloat(document.getElementById('height').value);
+  if(!(h > 0)){ alert('Please enter a positive height.'); return; }
+
+  // Convert to inches if needed
+  const heightInches = cm ? h / 2.54 : h;
+  const inchesOver60 = Math.max(0, heightInches - 60);
+  const idealKg = (sex === 'male' ? 50 : 45.5) + 2.3 * inchesOver60;
+  const idealLb = idealKg * 2.20462;
+
+  document.getElementById('lb').textContent = idealLb.toFixed(1) + ' lb';
+  document.getElementById('kg').textContent = idealKg.toFixed(1) + ' kg';
+  document.getElementById('inches').textContent = heightInches.toFixed(1) + ' in';
+
+  document.getElementById('results').classList.add('show');
+}
+calculate();
+</script>
+</body>
+</html>

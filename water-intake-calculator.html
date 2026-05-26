@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Intake Calculator — Free Daily Hydration Tool | FitCalc</title>
+<meta name="description" content="Free daily water intake calculator. Estimate how much water you should drink each day in litres, ounces, and glasses based on your weight and exercise.">
+<meta name="keywords" content="water intake calculator, daily water calculator, hydration calculator, how much water should i drink, water consumption calculator">
+<meta property="og:title" content="Free Daily Water Intake Calculator — FitCalc">
+<meta property="og:description" content="Estimate your daily water needs in litres, ounces, and glasses based on weight and exercise.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#0d9488"/><path d="M6 16.5c2.2 0 2.2-5 4.4-5s2.2 7 4.4 7 2.2-9 4.8-9" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FitCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html">BMI</a>
+    <a href="calorie-calculator.html">Calories</a>
+    <a href="bmr-calculator.html">BMR</a>
+    <a href="calculators.html">All Calculators</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>Daily Water Intake Calculator</h1>
+  <p>Estimate how much water you should drink each day based on your body weight and exercise.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="weightUnit">Weight Unit</label>
+        <select id="weightUnit" onchange="syncUnits()">
+          <option value="kg">Kilograms (kg)</option>
+          <option value="lb">Pounds (lb)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="weight">Weight</label>
+        <span class="unit" id="weightUnitTag">kg</span>
+        <input type="number" id="weight" value="70" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="exercise">Daily Exercise</label>
+        <span class="unit">min</span>
+        <input type="number" id="exercise" value="30" min="0" step="1">
+      </div>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate Water Intake</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Recommended Water / Day</div>
+      <div class="amount" id="liters">0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="ounces">0</div><div class="k">Fluid Ounces / Day</div></div>
+      <div class="stat"><div class="v" id="glasses">0</div><div class="k">8 oz Glasses / Day</div></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h2>How the water intake calculator works</h2>
+    <p>FitCalc estimates your daily water needs from two simple inputs. It starts with about 35 millilitres of water per kilogram of body weight, then adds roughly 350 millilitres for every 30 minutes of exercise you do, to replace fluid lost through sweat. If you enter your weight in pounds, it is converted to kilograms first.</p>
+    <h2>Litres, ounces, and glasses</h2>
+    <p>Your headline figure is shown in litres per day. We also break it down into fluid ounces and standard eight-ounce glasses so you can track intake in whatever unit suits you. Remember that food and other drinks also contribute to your total hydration.</p>
+    <h2>Staying hydrated</h2>
+    <p>Hot weather, high altitude, illness, pregnancy, and breastfeeding can all raise your needs above this estimate. A practical sign of good hydration is pale-yellow urine. Treat this number as a helpful starting target rather than a strict rule, and drink to thirst throughout the day.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>FitCalc</h4>
+      <a href="index.html">Free health &amp; fitness calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">BMI Calculator</a>
+      <a href="calorie-calculator.html">Calorie (TDEE) Calculator</a>
+      <a href="bmr-calculator.html">BMR Calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are estimates for general informational purposes only and are not medical advice. Consult a qualified healthcare professional before making health decisions.<br>
+    &copy; <span id="yr"></span> FitCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function syncUnits(){
+  const kg = document.getElementById('weightUnit').value === 'kg';
+  document.getElementById('weightUnitTag').textContent = kg ? 'kg' : 'lb';
+  document.getElementById('weight').value = kg ? 70 : 154;
+  calculate();
+}
+
+function calculate(){
+  const kg = document.getElementById('weightUnit').value === 'kg';
+  let w = parseFloat(document.getElementById('weight').value);
+  const exerciseMin = parseFloat(document.getElementById('exercise').value);
+  if(!(w > 0) || !(exerciseMin >= 0)){ alert('Please enter a positive weight and valid exercise minutes.'); return; }
+
+  const weightKg = kg ? w : w / 2.20462;
+  const ml = weightKg * 35 + (exerciseMin / 30) * 350;
+
+  const liters = ml / 1000;
+  const ounces = ml / 29.5735;
+  const glasses = ounces / 8;
+
+  document.getElementById('liters').textContent = liters.toFixed(1) + ' L';
+  document.getElementById('ounces').textContent = Math.round(ounces) + ' oz';
+  document.getElementById('glasses').textContent = Math.round(glasses);
+
+  document.getElementById('results').classList.add('show');
+}
+calculate();
+</script>
+</body>
+</html>

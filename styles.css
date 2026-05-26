@@ -92,6 +92,14 @@ tr:hover td{background:#f7fdfb}
 .article ul{margin:10px 0 10px 22px}
 .article .meta{color:var(--muted);font-size:.88rem;margin-bottom:18px}
 
+/* CARD GRID (hub) */
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px}
+.gcard{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);transition:.15s;color:var(--ink)}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(12,43,39,.12)}
+.gcard h3{font-size:1.05rem;margin-bottom:6px;color:var(--ink-d)}
+.gcard p{color:var(--muted);font-size:.92rem}
+
 /* FOOTER */
 footer{background:var(--ink-d);color:#c3ddd8;padding:40px 18px 30px;margin-top:30px}
 .foot-inner{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}

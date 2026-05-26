@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Fat Calculator — Free U.S. Navy Body Fat Percentage | FitCalc</title>
+<meta name="description" content="Free body fat percentage calculator using the U.S. Navy method. Estimate your body fat from simple tape measurements and see your fitness category.">
+<meta name="keywords" content="body fat calculator, body fat percentage calculator, us navy body fat, navy method body fat, body composition calculator">
+<meta property="og:title" content="Free Body Fat Percentage Calculator — FitCalc">
+<meta property="og:description" content="Estimate your body fat percentage with the U.S. Navy tape-measurement method.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#0d9488"/><path d="M6 16.5c2.2 0 2.2-5 4.4-5s2.2 7 4.4 7 2.2-9 4.8-9" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FitCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html">BMI</a>
+    <a href="calorie-calculator.html">Calories</a>
+    <a href="bmr-calculator.html">BMR</a>
+    <a href="calculators.html">All Calculators</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>Body Fat Percentage Calculator (U.S. Navy)</h1>
+  <p>Estimate your body fat percentage from a few tape measurements using the U.S. Navy method.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex" onchange="syncSex()">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="height">Height</label>
+        <span class="unit">cm</span>
+        <input type="number" id="height" value="180" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="neck">Neck</label>
+        <span class="unit">cm</span>
+        <input type="number" id="neck" value="38" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="waist">Waist</label>
+        <span class="unit">cm</span>
+        <input type="number" id="waist" value="85" min="0" step="0.1">
+      </div>
+      <div class="field" id="hipField" style="display:none">
+        <label for="hip">Hip</label>
+        <span class="unit">cm</span>
+        <input type="number" id="hip" value="95" min="0" step="0.1">
+      </div>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate Body Fat</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Estimated Body Fat</div>
+      <div class="amount" id="bf">0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="category">—</div><div class="k">Body Fat Category</div></div>
+      <div class="stat"><div class="v" id="method">U.S. Navy</div><div class="k">Estimation Method</div></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h2>How the body fat calculator works</h2>
+    <p>The U.S. Navy method estimates body fat percentage from a handful of body circumference measurements taken with a soft tape measure. For men it uses height, neck, and waist; for women it adds the hip measurement. FitCalc plugs your numbers into the official Navy equations and returns an instant estimate along with a fitness category.</p>
+    <h2>How to measure accurately</h2>
+    <p>Measure in centimetres on bare skin, keeping the tape snug but not tight. Take the neck just below the larynx, the waist at the navel for men and at the narrowest point for women, and the hip at the widest point. Because the result is sensitive to your waist measurement, taking each reading twice and averaging improves accuracy.</p>
+    <h2>What your category means</h2>
+    <p>Body fat ranges differ by sex. Lower does not always mean healthier — everyone needs a minimum of essential fat. Use this estimate as a trend tracker over time rather than a precise clinical figure, and compare it with our <a href="index.html">BMI Calculator</a> for context.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>FitCalc</h4>
+      <a href="index.html">Free health &amp; fitness calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">BMI Calculator</a>
+      <a href="calorie-calculator.html">Calorie (TDEE) Calculator</a>
+      <a href="bmr-calculator.html">BMR Calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are estimates for general informational purposes only and are not medical advice. Consult a qualified healthcare professional before making health decisions.<br>
+    &copy; <span id="yr"></span> FitCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function syncSex(){
+  const female = document.getElementById('sex').value === 'female';
+  document.getElementById('hipField').style.display = female ? 'block' : 'none';
+  calculate();
+}
+
+function category(bf, female){
+  if(female){
+    if(bf < 14) return 'Essential';
+    if(bf < 21) return 'Athlete';
+    if(bf < 25) return 'Fitness';
+    if(bf < 32) return 'Average';
+    return 'Obese';
+  } else {
+    if(bf < 6) return 'Essential';
+    if(bf < 14) return 'Athlete';
+    if(bf < 18) return 'Fitness';
+    if(bf < 25) return 'Average';
+    return 'Obese';
+  }
+}
+
+function calculate(){
+  const female = document.getElementById('sex').value === 'female';
+  const height = parseFloat(document.getElementById('height').value);
+  const neck = parseFloat(document.getElementById('neck').value);
+  const waist = parseFloat(document.getElementById('waist').value);
+  const hip = parseFloat(document.getElementById('hip').value);
+
+  if(!(height > 0) || !(neck > 0) || !(waist > 0) || (female && !(hip > 0))){
+    alert('Please enter all measurements in centimetres.');
+    return;
+  }
+
+  let bf;
+  if(female){
+    if(waist + hip - neck <= 0){
+      alert('Please check your measurements: waist plus hip should be larger than your neck.');
+      return;
+    }
+    bf = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(height)) - 450;
+  } else {
+    if(waist - neck <= 0){
+      alert('Please check your measurements: your waist should be larger than your neck.');
+      return;
+    }
+    bf = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(height)) - 450;
+  }
+
+  document.getElementById('bf').textContent = bf.toFixed(1) + '%';
+  document.getElementById('category').textContent = category(bf, female);
+
+  document.getElementById('results').classList.add('show');
+}
+calculate();
+</script>
+</body>
+</html>
